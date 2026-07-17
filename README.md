@@ -26,6 +26,7 @@ If the HUD appears but the battlefield is dark, first check the top-left **BUILD
 - **Battlefield presentation:** animated human soldiers have distinct uniforms, helmets, legs, weapons, and walking motion; tanks have armored silhouettes; villages and trees provide a readable lived-in battlefield.
 - **Fog of war:** hostile units are hidden outside blue-unit vision ranges; fog is recalculated every frame, so it closes when forces retreat or die.
 - **Unit roles:** riflemen move quickly, snipers see/fire farther but are fragile, tanks absorb damage and crush sandbags, and the Juggernaut is an elite armored unit.
+- **Combat effects:** bullet impacts produce short-lived muzzle/impact flashes, making firefights easier to read while preserving the tactical view.
 - **Combat and cover:** units stop in range, aim, then fire spread-based projectile tracers. Sandbags give nearby troops a 75% deflection chance and reduce penetrating damage. Tanks destroy sandbags on contact.
 - **Morale:** damage and nearby allied deaths lower morale. At morale below 35, a unit panics, turns pink, loses player commands and fire control, and flees home until it has calmed down.
 - **Enemy commander:** every five seconds, the red faction calculates the friendly center of mass and issues a coordinated formation assault.

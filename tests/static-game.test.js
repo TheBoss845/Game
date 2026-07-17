@@ -20,6 +20,7 @@ const requiredSystems = [
   ["elite deployment", "JUGGERNAUT DROP AUTHORISED"],
   ["animated soldiers", "function drawSoldier"],
   ["battlefield scenery", "function drawScenery"],
+  ["combat impact effects", "const glow = ctx.createRadialGradient"],
 ];
 
 for (const [name, marker] of requiredSystems) {

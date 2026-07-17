@@ -71,6 +71,7 @@ let w = 0,
   gameOver = false,
   units = [],
   bullets = [],
+  effects = [],
   cover = [],
   trucks = [],
   selected = [],
@@ -115,6 +116,7 @@ function make(team, type, x, y) {
 function start() {
   units = [];
   bullets = [];
+  effects = [];
   cover = [];
   trucks = [];
   selected = [];
@@ -347,6 +349,19 @@ function draw() {
       14 * camera.z,
     );
   }
+  for (const effect of effects) {
+    const p = screen(effect);
+    const progress = 1 - effect.life / effect.maxLife;
+    const radius = (12 + progress * 42) * camera.z;
+    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+    glow.addColorStop(0, "rgba(255,244,182,.95)");
+    glow.addColorStop(0.28, "rgba(255,126,51,.72)");
+    glow.addColorStop(1, "rgba(55,18,10,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
   for (const b of bullets) {
     const a = screen(b),
       z = screen({ x: b.x - b.vx * 0.06, y: b.y - b.vy * 0.06 });
@@ -541,10 +556,13 @@ function update(dt) {
     b.life -= dt;
     if (b.life <= 0 && !b.hit) {
       b.hit = true;
+      effects.push({ x: b.x, y: b.y, life: 0.32, maxLife: 0.32 });
       if (!b.target.dead) damage(b.target, b.damage, b.team);
     }
   }
   bullets = bullets.filter((b) => b.life > 0);
+  effects.forEach((effect) => (effect.life -= dt));
+  effects = effects.filter((effect) => effect.life > 0);
   if (now - lastAi > 5) {
     lastAi = now;
     const blue = units.filter((u) => u.team === "blue" && !u.dead);
