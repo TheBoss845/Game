@@ -18,6 +18,8 @@ const requiredSystems = [
   ["supply truck economy", "SUPPLY TRUCK DELIVERED"],
   ["command-base capture", /capture\.blue\s*>=\s*100/],
   ["elite deployment", "JUGGERNAUT DROP AUTHORISED"],
+  ["animated soldiers", "function drawSoldier"],
+  ["battlefield scenery", "function drawScenery"],
 ];
 
 for (const [name, marker] of requiredSystems) {

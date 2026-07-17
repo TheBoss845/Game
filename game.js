@@ -45,6 +45,20 @@ const stats = {
     color: "#f3c24e",
   },
 };
+const scenery = {
+  houses: [
+    { x: 520, y: 1710, w: 115, h: 82, roof: "#854638" },
+    { x: 760, y: 1840, w: 98, h: 70, roof: "#6b4c31" },
+    { x: 1360, y: 890, w: 124, h: 84, roof: "#70443b" },
+    { x: 1670, y: 1900, w: 110, h: 76, roof: "#553b32" },
+    { x: 2280, y: 760, w: 120, h: 84, roof: "#854638" },
+  ],
+  trees: Array.from({ length: 46 }, (_, index) => ({
+    x: 130 + ((index * 347) % 2700),
+    y: 130 + ((index * 619) % 2700),
+    size: 18 + ((index * 7) % 17),
+  })),
+};
 let w = 0,
   h = 0,
   now = 0,
@@ -93,6 +107,7 @@ function make(team, type, x, y) {
     hit: 0,
     dead: false,
     cover: false,
+    stride: Math.random() * Math.PI * 2,
   };
 }
 function start() {
@@ -182,6 +197,78 @@ function drawBase(base, team) {
   ctx.fillText(team === "blue" ? "HOME BASE" : "ENEMY HQ", -40 * camera.z, 4);
   ctx.restore();
 }
+function drawScenery() {
+  for (const tree of scenery.trees) {
+    const p = screen(tree);
+    const size = tree.size * camera.z;
+    ctx.fillStyle = "#203d2c";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y + size * 0.18, size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#315b3a";
+    ctx.beginPath();
+    ctx.arc(p.x - size * 0.2, p.y - size * 0.12, size * 0.72, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  for (const house of scenery.houses) {
+    const p = screen(house);
+    const width = house.w * camera.z;
+    const height = house.h * camera.z;
+    ctx.fillStyle = "#9b8563";
+    ctx.fillRect(p.x - width / 2, p.y - height / 2, width, height);
+    ctx.fillStyle = house.roof;
+    ctx.beginPath();
+    ctx.moveTo(p.x - width * 0.6, p.y - height / 2);
+    ctx.lineTo(p.x, p.y - height);
+    ctx.lineTo(p.x + width * 0.6, p.y - height / 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#253340";
+    ctx.fillRect(
+      p.x - width * 0.13,
+      p.y + height * 0.05,
+      width * 0.26,
+      height * 0.45,
+    );
+    ctx.fillStyle = "#c6da9b";
+    ctx.fillRect(
+      p.x - width * 0.37,
+      p.y - height * 0.16,
+      width * 0.17,
+      height * 0.2,
+    );
+  }
+}
+function drawSoldier(unit, size) {
+  const walk = Math.sin(now * 9 + unit.stride) * size * 0.25;
+  const uniform = unit.panic
+    ? "#ff42b8"
+    : unit.team === "blue"
+      ? "#3a92a9"
+      : "#a3443d";
+  ctx.strokeStyle = "#1b2220";
+  ctx.lineWidth = Math.max(1, size * 0.22);
+  ctx.beginPath();
+  ctx.moveTo(-size * 0.16, size * 0.38);
+  ctx.lineTo(-size * 0.2 + walk, size * 0.86);
+  ctx.moveTo(size * 0.16, size * 0.38);
+  ctx.lineTo(size * 0.2 - walk, size * 0.86);
+  ctx.stroke();
+  ctx.fillStyle = uniform;
+  ctx.fillRect(-size * 0.42, -size * 0.08, size * 0.84, size * 0.64);
+  ctx.fillStyle = "#d5a47f";
+  ctx.beginPath();
+  ctx.arc(0, -size * 0.44, size * 0.31, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#2a3432";
+  ctx.fillRect(-size * 0.34, -size * 0.78, size * 0.68, size * 0.18);
+  ctx.strokeStyle = unit.type === "sniper" ? "#dbe5dd" : "#333d39";
+  ctx.lineWidth = Math.max(1, size * 0.16);
+  ctx.beginPath();
+  ctx.moveTo(size * 0.12, size * 0.05);
+  ctx.lineTo(size * 1.18, -size * 0.05);
+  ctx.stroke();
+}
 function draw() {
   ctx.fillStyle = "#16221e";
   ctx.fillRect(0, 0, innerWidth, innerHeight);
@@ -208,6 +295,7 @@ function draw() {
     ctx.lineTo(innerWidth, y);
     ctx.stroke();
   }
+  drawScenery();
   ctx.save();
   ctx.fillStyle = "rgba(1,4,4,.88)";
   ctx.fillRect(0, 0, innerWidth, innerHeight);
@@ -285,9 +373,7 @@ function draw() {
       ctx.fillStyle = "#1e2b28";
       ctx.fillRect(0, -s * 0.16, s * 1.2, s * 0.32);
     } else {
-      ctx.beginPath();
-      ctx.arc(0, 0, s, 0, Math.PI * 2);
-      ctx.fill();
+      drawSoldier(u, s);
     }
     if (u.selected) {
       ctx.strokeStyle = "#c9ff54";
