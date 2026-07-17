@@ -27,6 +27,12 @@ for (const [name, marker] of requiredSystems) {
   );
 }
 
+assert.ok(
+  game.indexOf("ctx.globalCompositeOperation") <
+    game.indexOf("if (u.dead || !visible(u)) continue"),
+  "Fog must be composited before visible units are drawn.",
+);
+
 assert.match(page, /id="game"/, "The playable canvas must be present.");
 assert.match(page, /id="capture"/, "The capture HUD must be present.");
 assert.match(page, /id="restart"/, "The replay control must be present.");

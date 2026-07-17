@@ -208,6 +208,25 @@ function draw() {
     ctx.lineTo(innerWidth, y);
     ctx.stroke();
   }
+  ctx.save();
+  ctx.fillStyle = "rgba(1,4,4,.88)";
+  ctx.fillRect(0, 0, innerWidth, innerHeight);
+  ctx.globalCompositeOperation = "destination-out";
+  for (const u of units) {
+    if (u.team !== "blue" || u.dead) continue;
+    const p = screen(u),
+      r = stats[u.type].vision * camera.z,
+      g = ctx.createRadialGradient(p.x, p.y, r * 0.1, p.x, p.y, r);
+    g.addColorStop(0, "rgba(0,0,0,1)");
+    g.addColorStop(0.72, "rgba(0,0,0,.9)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, 7);
+    ctx.fill();
+  }
+  ctx.restore();
+
   drawBase(BASE.blue, "blue");
   drawBase(BASE.red, "red");
   for (const c of cover) {
@@ -293,24 +312,6 @@ function draw() {
       ctx.fillText("PANIC", p.x - 15, p.y + s + 13);
     }
   }
-  ctx.save();
-  ctx.fillStyle = "rgba(1,4,4,.88)";
-  ctx.fillRect(0, 0, innerWidth, innerHeight);
-  ctx.globalCompositeOperation = "destination-out";
-  for (const u of units) {
-    if (u.team !== "blue" || u.dead) continue;
-    const p = screen(u),
-      r = stats[u.type].vision * camera.z,
-      g = ctx.createRadialGradient(p.x, p.y, r * 0.1, p.x, p.y, r);
-    g.addColorStop(0, "rgba(0,0,0,1)");
-    g.addColorStop(0.72, "rgba(0,0,0,.9)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, 7);
-    ctx.fill();
-  }
-  ctx.restore();
   drawMini();
   requestAnimationFrame(draw);
 }

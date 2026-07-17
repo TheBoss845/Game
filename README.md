@@ -6,6 +6,10 @@ A self-contained browser RTS battle prototype. Open `index.html` in a modern des
 
 The root-level `vercel.json` explicitly rewrites all paths to `index.html`, so direct visits and refreshes use the game entry point. When the Vercel project is connected to this repository, pushing a commit to its configured production branch automatically triggers a deployment. Deployments are **not** automatic until that Git integration is connected; Vercel dashboard deployments also require a redeploy after configuration changes. Set the Vercel **Root Directory** to this repository root (the folder containing `vercel.json`).
 
+## Display troubleshooting
+
+If the HUD appears but the battlefield is dark, make sure the deployment includes the latest commit. The renderer now composites fog **before** unit rendering, so friendly units and enemy contacts inside friendly vision remain visible above the shroud. If an older Vercel deployment is cached, use **Redeploy** in the Vercel dashboard after merging.
+
 ## Commander controls
 
 | Input                  | Action                                    |
