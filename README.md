@@ -8,7 +8,7 @@ The root-level `vercel.json` explicitly rewrites all paths to `index.html`, so d
 
 ## Display troubleshooting
 
-If the HUD appears but the battlefield is dark, make sure the deployment includes the latest commit. The renderer now composites fog **before** unit rendering, so friendly units and enemy contacts inside friendly vision remain visible above the shroud. If an older Vercel deployment is cached, use **Redeploy** in the Vercel dashboard after merging.
+If the HUD appears but the battlefield is dark, first check the top-left **BUILD 0.5.0** indicator. If it is absent, Vercel is serving an older deployment and needs a redeploy. If it is present, make sure the deployment includes the latest commit. The renderer now composites fog **before** unit rendering, so friendly units and enemy contacts inside friendly vision remain visible above the shroud. If an older Vercel deployment is cached, use **Redeploy** in the Vercel dashboard after merging.
 
 ## Commander controls
 

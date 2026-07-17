@@ -286,3 +286,8 @@ progress {
   text-align: center;
   padding: 24px;
 }
+
+#build {
+  color: var(--acid);
+  margin-left: 8px;
+}

@@ -2,6 +2,7 @@
 const canvas = document.querySelector("#game");
 const ctx = canvas.getContext("2d");
 const $ = (s) => document.querySelector(s);
+const BUILD_VERSION = "0.5.0";
 const WORLD = 3000,
   BASE = { blue: { x: 260, y: 1500 }, red: { x: 2740, y: 1500 } };
 const stats = {
@@ -75,7 +76,7 @@ let w = 0,
   selected = [],
   drag = null,
   mouse = { x: 0, y: 0 },
-  camera = { x: 650, y: 1500, z: 0.62 },
+  camera = { x: 560, y: 1325, z: 0.82 },
   lastAi = 0,
   lastTruck = 0;
 function resize() {
@@ -87,6 +88,7 @@ function resize() {
 }
 addEventListener("resize", resize);
 resize();
+$("#build").textContent = `BUILD ${BUILD_VERSION}`;
 function make(team, type, x, y) {
   const s = stats[type];
   return {
@@ -120,7 +122,7 @@ function start() {
   capture = { blue: 0, red: 0 };
   credits = 850;
   gold = 100;
-  camera = { x: 650, y: 1500, z: 0.62 };
+  camera = { x: 560, y: 1325, z: 0.82 };
   $("#battleResult").classList.remove("show");
   for (let i = 0; i < 20; i++)
     units.push(
@@ -359,7 +361,7 @@ function draw() {
     if (u.dead || !visible(u)) continue;
     const p = screen(u),
       s =
-        (u.type === "tank" ? 16 : u.type === "juggernaut" ? 15 : 8) * camera.z;
+        (u.type === "tank" ? 22 : u.type === "juggernaut" ? 21 : 12) * camera.z;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(u.angle);

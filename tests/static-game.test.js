@@ -35,6 +35,11 @@ assert.ok(
   "Fog must be composited before visible units are drawn.",
 );
 
+assert.match(
+  page,
+  /BUILD 0\.5\.0/,
+  "The deployed build identifier must be present.",
+);
 assert.match(page, /id="game"/, "The playable canvas must be present.");
 assert.match(page, /id="capture"/, "The capture HUD must be present.");
 assert.match(page, /id="restart"/, "The replay control must be present.");
