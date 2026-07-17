@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FRONTLINE — Theater Command</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Frontline battlefield"></canvas>
+    <noscript
+      ><p class="noscript">
+        FRONTLINE requires JavaScript to run. Enable JavaScript and reload this
+        page.
+      </p></noscript
+    >
+    <div class="hud">
+      <header>
+        <div>
+          <span class="eyebrow">THEATER COMMAND / OPERATION NIGHTFALL</span>
+          <h1>FRONTLINE</h1>
+        </div>
+        <div class="resources">
+          <div><small>SUPPLY CREDITS</small><b id="credits">850</b></div>
+          <div><small>COMMAND GOLD</small><b id="gold">100</b></div>
+          <div><small>SECTOR</small><b id="sector">CONTESTED</b></div>
+        </div>
+      </header>
+      <aside id="intel">
+        <span class="eyebrow">TACTICAL INTEL</span
+        ><strong id="objective">Capture the enemy command base</strong
+        ><span id="status">Select units and issue an order.</span
+        ><progress
+          id="capture"
+          max="100"
+          value="0"
+          aria-label="Command base capture progress"
+        ></progress>
+      </aside>
+      <div id="notice"></div>
+      <div id="battleResult" role="status"></div>
+      <footer>
+        <section class="controls">
+          <button data-unit="infantry">RIFLEMEN <b>120</b></button
+          ><button data-unit="sniper">SNIPER <b>260</b></button
+          ><button data-unit="tank">TANK <b>480</b></button
+          ><button id="elite">✦ JUGGERNAUT <b>100 G</b></button
+          ><button id="restart" title="Restart battle">↻ RESET</button
+          ><button id="helpButton">? FIELD MANUAL</button>
+        </section>
+        <section class="help">
+          <span>DRAG: SELECT</span><span>RMB: FORMATION ORDER</span
+          ><span>SCREEN EDGE: PAN</span><span>WHEEL: ZOOM</span>
+        </section>
+        <div id="minimap"><div id="mapView"></div></div>
+      </footer>
+    </div>
+    <div id="selection"></div>
+    <div id="shop" class="overlay">
+      <article>
+        <button class="close">×</button
+        ><span class="eyebrow">ELITE DEPLOYMENT AUTHORISATION</span>
+        <h2>JUGGERNAUT DROP</h2>
+        <p>
+          A gold-armored shock trooper with <b>triple armor</b> and a
+          devastating <b>360° rocket barrage</b>.
+        </p>
+        <div class="perks">
+          <div><b>300</b><small>ARMOR</small></div>
+          <div><b>360°</b><small>BLAST</small></div>
+          <div><b>100 G</b><small>PRICE</small></div>
+        </div>
+        <button id="buy">AUTHORIZE DROP</button>
+        <p class="error" id="shopError"></p>
+      </article>
+    </div>
+    <div id="manual" class="overlay">
+      <article>
+        <button class="close">×</button
+        ><span class="eyebrow">FIELD MANUAL</span>
+        <h2>SECURE THE SECTOR</h2>
+        <p>
+          Destroy enemy forces or hold the enemy command base to capture it.
+          Keep friendly units in sightlines, use tanks to break cover, and
+          protect panicked troops until they regroup.
+        </p>
+        <p>
+          <b>Controls:</b> drag to select, right-click to form up, use screen
+          edges to pan, and use the wheel to zoom.
+        </p>
+      </article>
+    </div>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Mono&display=swap");
+:root {
+  --acid: #c9ff54;
+  --blue: #58dfff;
+  --red: #ff625c;
+  --panel: #0b1110e8;
+  --line: #40524d;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #050808;
+  color: #edf4ed;
+  font-family: "Barlow Condensed", sans-serif;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  cursor: crosshair;
+}
+.hud {
+  position: fixed;
+  inset: 0;
+  padding: 22px;
+  pointer-events: none;
+}
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+}
+h1 {
+  font-size: 34px;
+  line-height: 0.75;
+  letter-spacing: 0.13em;
+  margin: 5px 0;
+}
+.eyebrow,
+small,
+.help {
+  font:
+    10px "DM Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  color: #a9b5ad;
+}
+.resources {
+  display: flex;
+  gap: 8px;
+}
+.resources div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  min-width: 110px;
+}
+.resources small,
+.resources b {
+  display: block;
+}
+.resources b {
+  font-size: 21px;
+  color: var(--acid);
+  letter-spacing: 0.06em;
+}
+#intel {
+  position: absolute;
+  top: 105px;
+  left: 22px;
+  border-left: 2px solid var(--acid);
+  padding-left: 11px;
+  display: grid;
+  gap: 4px;
+}
+#intel strong {
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+#status {
+  font: 11px "DM Mono";
+  color: #bec9c0;
+  max-width: 260px;
+}
+footer {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  align-items: end;
+}
+.controls {
+  display: flex;
+  gap: 7px;
+  pointer-events: auto;
+}
+.controls button,
+#buy {
+  font: 700 16px "Barlow Condensed";
+  letter-spacing: 0.06em;
+  color: #eff7ee;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  cursor: pointer;
+}
+.controls button:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+button b {
+  color: var(--acid);
+  margin-left: 8px;
+}
+.help {
+  display: grid;
+  gap: 5px;
+  text-align: right;
+  margin-left: auto;
+  margin-right: 18px;
+}
+.help span {
+  background: #0a100eee;
+  padding: 3px 6px;
+}
+#minimap {
+  width: 190px;
+  height: 120px;
+  background: #0a100eee;
+  border: 1px solid var(--line);
+  position: relative;
+  background-image:
+    linear-gradient(#1a2925 1px, transparent 1px),
+    linear-gradient(90deg, #1a2925 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+#mapView {
+  position: absolute;
+  border: 1px solid var(--acid);
+  width: 45px;
+  height: 35px;
+}
+.dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.dot.enemy {
+  background: var(--red);
+}
+#notice {
+  position: absolute;
+  top: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 11px "DM Mono";
+  letter-spacing: 0.08em;
+  color: var(--acid);
+  background: #0b1110e8;
+  border: 1px solid var(--acid);
+  padding: 8px 13px;
+  opacity: 0;
+  transition: 0.2s;
+}
+#notice.show {
+  opacity: 1;
+}
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: #010303c9;
+  place-items: center;
+}
+.overlay.open {
+  display: grid;
+}
+.overlay article {
+  position: relative;
+  width: min(570px, 90vw);
+  padding: 30px;
+  background: #111916;
+  border: 1px solid #d3a940;
+  box-shadow: 0 0 70px #c18d2838;
+}
+.overlay h2 {
+  font-size: 42px;
+  line-height: 0.9;
+  color: #f0c34e;
+  margin: 8px 0;
+}
+.overlay p {
+  font: 15px "DM Mono";
+  line-height: 1.6;
+  color: #c1cbc1;
+}
+.close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  border: 0;
+  background: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+.perks {
+  display: flex;
+  gap: 35px;
+  border-block: 1px solid #64552e;
+  padding: 16px 0;
+  margin: 20px 0;
+}
+.perks b,
+.perks small {
+  display: block;
+}
+.perks b {
+  font-size: 25px;
+  color: #f0c34e;
+}
+.perks small {
+  font-size: 9px;
+}
+#buy {
+  background: #e3b945;
+  color: #171507;
+  border: 0;
+}
+.error {
+  color: #ff7670 !important;
+  min-height: 20px;
+}
+.selection {
+  position: fixed;
+  border: 1px solid var(--acid);
+  background: #c9ff5415;
+  pointer-events: none;
+  display: none;
+}
+
+#battleResult {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  text-align: center;
+  font: 800 clamp(32px, 7vw, 76px) "Barlow Condensed";
+  letter-spacing: 0.08em;
+  color: #efffeb;
+  text-shadow: 0 3px 18px #000;
+  pointer-events: none;
+}
+#battleResult.show {
+  display: grid;
+}
+#restart {
+  border-color: #81908a;
+}
+
+progress {
+  width: 230px;
+  height: 6px;
+  accent-color: var(--acid);
+}
+#helpButton {
+  border-color: #81908a;
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #08100e;
+  color: #eaf4e8;
+  font:
+    600 18px "DM Mono",
+    monospace;
+  text-align: center;
+  padding: 24px;
+}
